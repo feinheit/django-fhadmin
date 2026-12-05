@@ -590,21 +590,26 @@ a.button,
 
 /* Django < 6.1 puts the object tools below the title (6.0) or pulls them up
  * by a fixed amount (5.2). Pin them to the title line instead; Django 6.1
- * wraps title and tools in .titles-and-tools and needs nothing. */
+ * wraps title and tools in .titles-and-tools outside of #content-main and
+ * needs nothing.
+ *
+ * Only use :has() on the element being styled. In an ancestor compound, e.g.
+ * "#content:has(...) #content-main > .object-tools", Chrome restyles all of
+ * #content whenever an element is inserted anywhere inside; change forms
+ * with many editors became several times slower to load. */
 @media (min-width: 1025px) {
-  #content:not(:has(.titles-and-tools)) {
+  #content:has(> #content-main > .object-tools) {
     position: relative;
   }
 
-  #content:not(:has(.titles-and-tools)) #content-main > .object-tools {
+  #content-main > .object-tools {
     position: absolute;
     top: 20px;
     right: 40px;
     margin: 0;
   }
 
-  #content:not(:has(.titles-and-tools)):has(#content-main > .object-tools)
-    > h1 {
+  #content > h1:has(~ #content-main > .object-tools) {
     padding-right: 280px;
   }
 }
