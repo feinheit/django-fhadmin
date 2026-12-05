@@ -4,6 +4,9 @@ Change log
 Next version
 ~~~~~~~~~~~~
 
+3.2.1 (2026-12-05)
+~~~~~~~~~~~~~~~~~~
+
 - Fixed change forms with many inlines or editors loading several times
   slower in Chrome since 3.0: the rules pinning the object tools on Django <
   6.1 used ``:has()`` in a way which made Chrome restyle the whole content
